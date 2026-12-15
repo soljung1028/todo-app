@@ -56,6 +56,8 @@ npm start
 | Supabase의 RLS 정책 8개 | ![](screenshots/12-policies-8-rows.png) |
 | B가 자기 할 일을 만든 화면 (B에게는 B의 것만 보임) | ![](screenshots/24-b-adds-todo.png) |
 | A로 다시 로그인한 화면 (B의 할 일이 보이지 않음) | ![](screenshots/25-rls-a-relogin-after-b.png) |
+| 서버를 끄면 앱이 열리지 않음 (백엔드가 없으면 멈춤) | ![](screenshots/26-server-off-connection-refused.png) |
+| 서버를 다시 켜고 새로고침한 화면 (로그인과 할 일이 그대로 남음) | ![](screenshots/27-cloud-after-restart.png) |
 | 로컬 SQLite 단계: 완료 표시 | ![](screenshots/02-local-strikethrough.png) |
 | 로컬 SQLite 단계: DB 뷰어에서 `todos` 행 확인 | ![](screenshots/04-dbbrowser-todos.png) |
 | 로컬 SQLite 단계: 연결 표 `todo_categories` | ![](screenshots/05-dbbrowser-todo-categories.png) |
