@@ -1,0 +1,71 @@
+# Todo 앱
+
+로그인한 사용자가 자기 할 일을 추가하고, 완료 표시하고, 삭제할 수 있는 앱입니다. 데이터는 클라우드 DB(Supabase)에 저장되어 새로고침하거나 서버를 껐다 켜도 남고, 다른 사용자의 할 일은 보이지 않습니다.
+
+## 기능
+
+- 할 일 추가 / 목록 보기 / 완료 표시 / 삭제
+- 체크하면 제목에 빨간 줄(취소선)
+- 할 일마다 마감일 표시
+- 할 일마다 카테고리 여러 개 (개인 / 강의 / 강의 준비)
+- 할 일마다 중요도 3단계 (급함 / 보통 / 나중에)
+- 이메일 가입·로그인 (Supabase Auth), 내 할 일만 조회·추가·수정·삭제 (RLS)
+
+## 구조
+
+화면(`public/`) → 백엔드(`server.js`, Express) → Supabase(Postgres, 로그인, RLS)
+
+- 화면은 Supabase에 직접 가지 않고 백엔드 엔드포인트로만 요청합니다.
+- 백엔드는 로그인한 사용자의 토큰으로 Supabase를 호출하므로 RLS 규칙이 실제로 적용됩니다. RLS를 건너뛰는 `secret(service_role)` 키는 쓰지 않습니다.
+- 입력 검사는 백엔드에서 다시 하고, 값은 파라미터로 따로 전달합니다.
+
+| 엔드포인트 | 하는 일 |
+|---|---|
+| `POST /auth/signup`, `POST /auth/login` | 가입, 로그인 |
+| `GET /categories` | 카테고리 목록 |
+| `GET /todos` | 내 할 일 목록 |
+| `POST /todos` | 할 일 추가 |
+| `PATCH /todos/:id` | 완료·제목·마감일·중요도·카테고리 수정 |
+| `DELETE /todos/:id` | 할 일 삭제 |
+
+DB 표 3개: `todos`, `categories`, `todo_categories`(할 일과 카테고리를 잇는 연결 표, N:M). 표와 RLS 정책은 `supabase/schema.sql`에 있습니다.
+
+## 실행 방법
+
+Node.js(LTS)와 Supabase 프로젝트가 필요합니다.
+
+1. `supabase/schema.sql` 전체를 Supabase 대시보드의 SQL Editor에서 실행합니다.
+2. `.env.example`을 복사해 `.env`를 만들고 프로젝트 주소와 공개용(publishable) 키를 넣습니다. (secret 키는 넣지 않습니다)
+3. 실행합니다.
+
+```
+npm install
+npm start
+```
+
+브라우저에서 `http://localhost:3000`을 엽니다. (`index.html` 파일을 직접 열면 백엔드가 없어 동작하지 않습니다.)
+
+`.env`와 `todo.db`는 Git에 올리지 않습니다.
+
+## 작동 화면
+
+| 화면 | 캡처 |
+|---|---|
+| 클라우드: 완료 표시(빨간 줄)와 새로고침 후 유지 | ![](docs/21-cloud-strikethrough.png) |
+| 다른 계정(B)으로 로그인하면 A의 할 일이 보이지 않음 | ![](docs/22-rls-b-sees-nothing.png) |
+| Supabase의 RLS 정책 8개 | ![](docs/12-policies-8-rows.png) |
+| 로컬 SQLite 단계: 완료 표시 | ![](docs/02-local-strikethrough.png) |
+| 로컬 SQLite 단계: DB 뷰어에서 `todos` 행 확인 | ![](docs/04-dbbrowser-todos.png) |
+| 로컬 SQLite 단계: 연결 표 `todo_categories` | ![](docs/05-dbbrowser-todo-categories.png) |
+
+(3분 영상 링크: 작성 예정)
+
+## 확인 기록
+
+- 로컬 저장(SQLite): 할 일 추가 → 새로고침 → 서버 재시작 후에도 유지됨. DB Browser for SQLite로 `todos` 표에 행이 쌓인 것을 확인했습니다. 이 버전은 커밋 `f8ce4f8`에 남아 있습니다.
+- 클라우드 전환(Supabase): 저장 위치를 로컬 SQLite에서 Supabase로 바꾼 뒤, 계정 A로 가입·로그인해 할 일을 추가하고 완료 표시한 것이 새로고침 후에도 유지되는 것을 확인했습니다.
+- RLS 확인: 계정 B로 로그인하면 계정 A가 만든 할 일이 목록에 보이지 않는 것을 확인했습니다. (반대 방향 확인과 다른 계정의 할 일 수정·삭제 시도 확인은 작성 예정)
+
+## 사용한 도구
+
+Node.js, Express, Supabase(Postgres, Auth, RLS), @supabase/supabase-js, Claude Code

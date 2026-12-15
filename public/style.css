@@ -100,3 +100,29 @@ legend { color: var(--muted); font-size: 13px; padding: 0 6px; }
 }
 
 #empty { text-align: center; color: var(--muted); }
+
+/* 로그인 */
+#login-form { display: flex; flex-direction: column; gap: 10px; }
+#login-form input { width: 100%; }
+#login-form .row { gap: 8px; }
+#login-form .row button { margin-left: 0; flex: 1; }
+#auth-message { min-height: 20px; margin: 10px 0 0; color: var(--red); font-size: 14px; }
+
+button.secondary { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
+button.small { padding: 4px 10px; font-size: 13px; }
+
+.userbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+input[type="email"], input[type="password"] {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+}
