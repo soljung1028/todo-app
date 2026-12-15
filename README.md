@@ -1,4 +1,4 @@
-# Todo 앱
+﻿# Todo 앱
 
 로그인한 사용자가 자기 할 일을 추가하고, 완료 표시하고, 삭제할 수 있는 앱입니다. 데이터는 클라우드 DB(Supabase)에 저장되어 새로고침하거나 서버를 껐다 켜도 남고, 다른 사용자의 할 일은 보이지 않습니다.
 
@@ -51,14 +51,14 @@ npm start
 
 | 화면 | 캡처 |
 |---|---|
-| 클라우드: 완료 표시(빨간 줄)와 새로고침 후 유지 | ![](docs/21-cloud-strikethrough.png) |
-| 다른 계정(B)으로 로그인하면 A의 할 일이 보이지 않음 | ![](docs/22-rls-b-sees-nothing.png) |
-| Supabase의 RLS 정책 8개 | ![](docs/12-policies-8-rows.png) |
-| B가 자기 할 일을 만든 화면 (B에게는 B의 것만 보임) | ![](docs/24-b-adds-todo.png) |
-| A로 다시 로그인한 화면 (B의 할 일이 보이지 않음) | ![](docs/25-rls-a-relogin-after-b.png) |
-| 로컬 SQLite 단계: 완료 표시 | ![](docs/02-local-strikethrough.png) |
-| 로컬 SQLite 단계: DB 뷰어에서 `todos` 행 확인 | ![](docs/04-dbbrowser-todos.png) |
-| 로컬 SQLite 단계: 연결 표 `todo_categories` | ![](docs/05-dbbrowser-todo-categories.png) |
+| 클라우드: 완료 표시(빨간 줄)와 새로고침 후 유지 | ![](screenshots/21-cloud-strikethrough.png) |
+| 다른 계정(B)으로 로그인하면 A의 할 일이 보이지 않음 | ![](screenshots/22-rls-b-sees-nothing.png) |
+| Supabase의 RLS 정책 8개 | ![](screenshots/12-policies-8-rows.png) |
+| B가 자기 할 일을 만든 화면 (B에게는 B의 것만 보임) | ![](screenshots/24-b-adds-todo.png) |
+| A로 다시 로그인한 화면 (B의 할 일이 보이지 않음) | ![](screenshots/25-rls-a-relogin-after-b.png) |
+| 로컬 SQLite 단계: 완료 표시 | ![](screenshots/02-local-strikethrough.png) |
+| 로컬 SQLite 단계: DB 뷰어에서 `todos` 행 확인 | ![](screenshots/04-dbbrowser-todos.png) |
+| 로컬 SQLite 단계: 연결 표 `todo_categories` | ![](screenshots/05-dbbrowser-todo-categories.png) |
 
 (3분 영상 링크: 작성 예정)
 
