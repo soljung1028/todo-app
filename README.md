@@ -54,6 +54,8 @@ npm start
 | 클라우드: 완료 표시(빨간 줄)와 새로고침 후 유지 | ![](docs/21-cloud-strikethrough.png) |
 | 다른 계정(B)으로 로그인하면 A의 할 일이 보이지 않음 | ![](docs/22-rls-b-sees-nothing.png) |
 | Supabase의 RLS 정책 8개 | ![](docs/12-policies-8-rows.png) |
+| B가 자기 할 일을 만든 화면 (B에게는 B의 것만 보임) | ![](docs/24-b-adds-todo.png) |
+| A로 다시 로그인한 화면 (B의 할 일이 보이지 않음) | ![](docs/25-rls-a-relogin-after-b.png) |
 | 로컬 SQLite 단계: 완료 표시 | ![](docs/02-local-strikethrough.png) |
 | 로컬 SQLite 단계: DB 뷰어에서 `todos` 행 확인 | ![](docs/04-dbbrowser-todos.png) |
 | 로컬 SQLite 단계: 연결 표 `todo_categories` | ![](docs/05-dbbrowser-todo-categories.png) |
@@ -64,7 +66,7 @@ npm start
 
 - 로컬 저장(SQLite): 할 일 추가 → 새로고침 → 서버 재시작 후에도 유지됨. DB Browser for SQLite로 `todos` 표에 행이 쌓인 것을 확인했습니다. 이 버전은 커밋 `f8ce4f8`에 남아 있습니다.
 - 클라우드 전환(Supabase): 저장 위치를 로컬 SQLite에서 Supabase로 바꾼 뒤, 계정 A로 가입·로그인해 할 일을 추가하고 완료 표시한 것이 새로고침 후에도 유지되는 것을 확인했습니다.
-- RLS 확인: 계정 B로 로그인하면 계정 A가 만든 할 일이 목록에 보이지 않는 것을 확인했습니다. (반대 방향 확인과 다른 계정의 할 일 수정·삭제 시도 확인은 작성 예정)
+- RLS 확인: 계정 B로 로그인하면 계정 A가 만든 할 일이 보이지 않고, B가 할 일을 만든 뒤 계정 A로 다시 로그인해도 B의 할 일이 보이지 않는 것을 확인했습니다. (다른 계정의 할 일을 수정·삭제하려는 시도 확인은 작성 예정)
 
 ## 사용한 도구
 
