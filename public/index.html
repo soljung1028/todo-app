@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Todo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>My Todo</h1>
+
+    <form id="todo-form">
+      <input id="title" type="text" placeholder="할 일을 입력하세요" maxlength="200" required autocomplete="off">
+      <div class="row">
+        <label>마감일 <input id="due" type="date"></label>
+        <label>중요도
+          <select id="priority">
+            <option value="급함">급함</option>
+            <option value="보통" selected>보통</option>
+            <option value="나중에">나중에</option>
+          </select>
+        </label>
+        <button type="submit">추가</button>
+      </div>
+      <fieldset>
+        <legend>카테고리 (여러 개 선택 가능)</legend>
+        <div id="category-boxes" class="chips"></div>
+      </fieldset>
+    </form>
+
+    <p id="message" role="alert"></p>
+    <ul id="todo-list"></ul>
+    <p id="empty" hidden>아직 할 일이 없어요. 위에서 추가해 보세요.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

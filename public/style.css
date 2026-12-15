@@ -1,0 +1,102 @@
+:root {
+  --text: #1f2937;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --accent: #4f46e5;
+  --red: #e03131;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+  font-family: system-ui, "Malgun Gothic", sans-serif;
+  color: var(--text);
+  background: #f3f4f6;
+}
+
+.card {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+h1 { margin: 0 0 16px; text-align: center; }
+
+#todo-form { display: flex; flex-direction: column; gap: 10px; }
+
+input[type="text"], input[type="date"], select {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+}
+
+#title { width: 100%; }
+
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.row label { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; }
+
+button {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.row button { margin-left: auto; }
+
+fieldset { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+legend { color: var(--muted); font-size: 13px; padding: 0 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 12px; }
+.chips label { display: flex; align-items: center; gap: 4px; font-size: 14px; }
+
+#message { min-height: 20px; margin: 10px 0 0; color: var(--red); font-size: 14px; }
+
+#todo-list { list-style: none; margin: 8px 0 0; padding: 0; }
+
+.todo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.todo input[type="checkbox"] { width: 18px; height: 18px; flex: none; }
+.todo .body { flex: 1; min-width: 0; }
+.todo .title { display: block; font-weight: 600; word-break: break-word; }
+.todo .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
+/* 체크하면 빨간 줄(취소선) */
+.todo.done .title {
+  text-decoration: line-through;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 2px;
+  color: var(--muted);
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: var(--muted);
+  font-size: 12px;
+}
+.badge[data-priority="급함"] { background: #fee2e2; color: #b91c1c; }
+.badge[data-priority="나중에"] { background: #e0f2fe; color: #0369a1; }
+.badge.category { background: #ede9fe; color: #5b21b6; }
+
+.delete {
+  padding: 4px 10px;
+  background: transparent;
+  color: var(--red);
+  border: 1px solid var(--line);
+}
+
+#empty { text-align: center; color: var(--muted); }
