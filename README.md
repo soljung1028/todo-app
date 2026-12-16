@@ -28,7 +28,36 @@
 | `PATCH /todos/:id` | 완료·제목·마감일·중요도·카테고리 수정 |
 | `DELETE /todos/:id` | 할 일 삭제 |
 
-DB 표 3개: `todos`, `categories`, `todo_categories`(할 일과 카테고리를 잇는 연결 표, N:M). 표와 RLS 정책은 `supabase/schema.sql`에 있습니다.
+### DB 구조
+
+표 3개: `todos`, `categories`, `todo_categories`(할 일과 카테고리를 잇는 연결 표, N:M). 표와 RLS 정책은 `supabase/schema.sql`에 있습니다.
+
+```mermaid
+erDiagram
+  TODOS ||--o{ TODO_CATEGORIES : has
+  CATEGORIES ||--o{ TODO_CATEGORIES : used_in
+  TODOS {
+    bigint id PK
+    uuid user_id "누구의 할 일인지"
+    text title "1~200자"
+    boolean done
+    date due "선택"
+    text priority "급함 / 보통 / 나중에"
+    timestamptz created_at
+  }
+  CATEGORIES {
+    bigint id PK
+    text name "UNIQUE: 개인 / 강의 / 강의 준비"
+  }
+  TODO_CATEGORIES {
+    bigint todo_id PK,FK
+    bigint category_id PK,FK
+  }
+```
+
+- `todos`: 할 일 본체. `user_id`로 소유자를 기록하고, RLS 정책으로 로그인한 사용자가 자기 할 일만 조회·추가·수정·삭제합니다.
+- `categories`: 카테고리 이름 목록(개인 / 강의 / 강의 준비). 로그인한 사용자는 읽기만 가능합니다.
+- `todo_categories`: 할 일 하나에 카테고리 여러 개, 카테고리 하나가 여러 할 일에 붙을 수 있어서 연결 표가 필요합니다. 할 일이나 카테고리가 지워지면 연결 행도 함께 지워집니다.
 
 ## 실행 방법
 
